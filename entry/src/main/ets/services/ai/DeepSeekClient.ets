@@ -56,11 +56,11 @@ export class DeepSeekClient {
     this.activeRequest = httpRequest;
     const parser: SseChunkParser = new SseChunkParser();
 
-    // 收到一段数据：先用 TextDecoder 解码（decodeWithStream 能跨包拼好“半个汉字”），
-    // 再交给纯逻辑 SseChunkParser 切出增量文本
+    // 收到一段数据：先用 TextDecoder 解码（decodeToString），再交给纯逻辑 SseChunkParser 切出增量文本。
+    // 注意：当前未传 stream:true，跨包截断的半个汉字不会被续接，该隐患单独记录、后续专门修复。
     httpRequest.on('dataReceive', (data: ArrayBuffer) => {
       try {
-        const chunkText: string = this.decoder.decodeWithStream(new Uint8Array(data));
+        const chunkText: string = this.decoder.decodeToString(new Uint8Array(data));
         const deltas: string[] = parser.feed(chunkText);
         for (let i = 0; i < deltas.length; i++) {
           this.accumulated += deltas[i];

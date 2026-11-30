@@ -110,7 +110,7 @@ export class EmbeddingClient {
       return result;
     }
     if (result instanceof ArrayBuffer) {
-      return this.decoder.decodeWithStream(new Uint8Array(result));
+      return this.decoder.decodeToString(new Uint8Array(result));
     }
     return JSON.stringify(result);
   }
