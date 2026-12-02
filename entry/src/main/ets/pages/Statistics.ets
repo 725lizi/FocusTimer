@@ -1,7 +1,7 @@
 import { Constants } from '../model/Constants';
 import { BottomNavBar } from '../components/BottomNavBar';
 import { promptAction, router } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
 import { CalendarSyncManager } from '../common/CalendarSyncManager';
 import { ShareManager } from '../common/ShareManager';
 import { SubjectTagManager } from '../common/SubjectTagManager';
@@ -13,6 +13,7 @@ import { AiReportOrchestrator } from '../services/ai/AiReportOrchestrator';
 import { ApiKeyStore } from '../services/ai/ApiKeyStore';
 import { ReportSource, ReportStatus } from '../services/ai/AiChatTypes';
 import { MarkdownLite, TextSpan } from '../common/MarkdownLite';
+import { ResearchModeStore } from '../common/ResearchModeStore';
 
 /** 统计项接口 */
 interface StatItem {
@@ -65,6 +66,10 @@ struct Statistics {
   @State apiKeyInput: string = '';            // 弹层里待保存的 Key
   @State aiSwitchInSheet: boolean = false;    // 弹层里的 AI 开关
   @State hasKey: boolean = false;             // 当前是否已保存 Key
+  @State researchEnabled: boolean = false;
+  @State researchEventCount: number = 0;
+  @State showResearchSettings: boolean = false;
+  @State researchExportPreview: string = '';
   private orchestrator: AiReportOrchestrator = new AiReportOrchestrator();
   private allSessions: StudySession[] = [];   // 缓存最近一次记录，供 AI 生成复用
 
@@ -72,6 +77,10 @@ struct Statistics {
 
   async aboutToAppear(): Promise<void> {
     this.refreshKeyState();
+    ResearchModeStore.getInstance().init(getContext(this));
+    await ResearchModeStore.getInstance().load();
+    this.researchEnabled = ResearchModeStore.getInstance().isEnabledSync();
+    this.researchEventCount = ResearchModeStore.getInstance().getEventCountSync();
     await this.loadSubjectTags();
 
     const offlineFlag: Object | undefined = GlobalContext.getContext().getObject(Constants.OFFLINE_FLAG);
@@ -248,11 +257,15 @@ struct Statistics {
       this.reportHint = '';
       this.weeklyReport = '';
       this.reportStatus = 'requesting';
+      ResearchModeStore.getInstance().record('ai_report_request', 'requested');
 
       await this.orchestrator.generate(sessions, {
         onStatus: (status: ReportStatus, source: ReportSource, hint: string) => {
           this.reportStatus = status;
           this.reportSource = source;
+          if (status === 'failed') {
+            ResearchModeStore.getInstance().record('ai_report_done', 'failed', source);
+          }
           if (hint.length > 0) {
             this.reportHint = hint;
           }
@@ -265,6 +278,7 @@ struct Statistics {
           this.weeklyReport = text;
           this.reportSource = source;
           this.reportStatus = 'succeeded';
+          ResearchModeStore.getInstance().record('ai_report_done', 'succeeded', source);
           if (hint.length > 0) {
             this.reportHint = hint;
           }
@@ -272,6 +286,7 @@ struct Statistics {
       });
     } catch (err) {
       this.reportStatus = 'failed';
+      ResearchModeStore.getInstance().record('ai_report_done', 'failed');
       this.showToast('AI 周报生成异常，请查看本地规则版');
       console.error('generateAiReport failed: ' + JSON.stringify(err));
     }
@@ -318,6 +333,39 @@ struct Statistics {
       this.showToast('已清空 Key');
     } catch (err) {
       console.error('clearAiKey failed: ' + JSON.stringify(err));
+    }
+  }
+
+  private async openResearchSettings(): Promise<void> {
+    const store = ResearchModeStore.getInstance();
+    store.init(getContext(this));
+    await store.load();
+    this.researchEnabled = store.isEnabledSync();
+    this.researchEventCount = store.getEventCountSync();
+    this.researchExportPreview = store.exportJson().slice(0, 1200);
+    this.showResearchSettings = true;
+  }
+
+  private async onResearchModeChange(enabled: boolean): Promise<void> {
+    const store = ResearchModeStore.getInstance();
+    await store.setEnabled(enabled);
+    this.researchEnabled = store.isEnabledSync();
+    this.researchEventCount = store.getEventCountSync();
+    this.showToast(this.researchEnabled ? '研究模式已开启，仅记录固定匿名事件' : '研究模式已关闭');
+  }
+
+  private async copyResearchData(format: string): Promise<void> {
+    try {
+      const store = ResearchModeStore.getInstance();
+      const text = format === 'csv' ? store.exportCsv() : store.exportJson();
+      const pasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, text);
+      await pasteboard.getSystemPasteboard().setData(pasteData);
+      this.researchEventCount = store.getEventCountSync();
+      this.researchExportPreview = text.slice(0, 1200);
+      this.showToast(format === 'csv' ? 'CSV 已复制，可粘贴到表格' : 'JSON 已复制');
+    } catch (err) {
+      this.showToast('复制失败，请重试');
+      console.error('copyResearchData failed: ' + JSON.stringify(err));
     }
   }
 
@@ -582,6 +630,19 @@ struct Statistics {
                 this.openMindMapReview();
               })
 
+            Button(this.researchEnabled ? `研究模式 · ${this.researchEventCount} 条` : '研究模式与匿名导出')
+              .width('100%')
+              .height(34)
+              .fontSize(13)
+              .margin({ bottom: 8 })
+              .backgroundColor(Color.White)
+              .fontColor(Constants.COLOR_PRIMARY)
+              .borderRadius(17)
+              .border({ width: 1, color: Constants.COLOR_PRIMARY })
+              .onClick(() => {
+                this.openResearchSettings();
+              })
+
             if (this.reportHint.length > 0) {
               Text(this.reportHint)
                 .fontSize(11)
@@ -663,6 +724,10 @@ struct Statistics {
     })
     .bindSheet($$this.showAiSettings, this.aiSettingsBuilder(), {
       height: 480,
+      dragBar: true
+    })
+    .bindSheet($$this.showResearchSettings, this.researchSettingsBuilder(), {
+      height: 500,
       dragBar: true
     })
   }
@@ -783,6 +848,92 @@ struct Statistics {
       Text('未开启 AI、未填 Key 或无网络时，会自动使用本地规则周报，功能不会中断；AI 出错也会自动回退。')
         .fontSize(11)
         .fontColor('#BBBBBB')
+        .textAlign(TextAlign.Start)
+    }
+    .width('100%')
+    .padding(24)
+    .backgroundColor(Color.White)
+    .borderRadius({ topLeft: 20, topRight: 20 })
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  @Builder
+  researchSettingsBuilder() {
+    Column({ space: 14 }) {
+      Text('研究模式与匿名导出')
+        .fontSize(18)
+        .fontWeight(FontWeight.Bold)
+
+      Text('默认关闭。仅用于系统评价和后续论文研究，不采集笔记、科目名或报告正文。')
+        .fontSize(12)
+        .fontColor(Constants.COLOR_TEXT_SUB)
+        .textAlign(TextAlign.Start)
+
+      Row() {
+        Column({ space: 3 }) {
+          Text('记录匿名学习事件')
+            .fontSize(14)
+            .fontColor(Constants.COLOR_TEXT)
+          Text(`本机已有 ${this.researchEventCount} 条，最多保留 5000 条`)
+            .fontSize(11)
+            .fontColor(Constants.COLOR_TEXT_SUB)
+        }
+        .alignItems(HorizontalAlign.Start)
+        .layoutWeight(1)
+        Toggle({ type: ToggleType.Switch, isOn: this.researchEnabled })
+          .selectedColor(Constants.COLOR_PRIMARY)
+          .onChange((isOn: boolean) => {
+            this.onResearchModeChange(isOn);
+          })
+      }
+      .width('100%')
+
+      Column({ space: 6 }) {
+        Text('固定字段：事件 ID、时间戳、事件类型、已进行秒数、目标秒数、暂停次数、来源、结果。事件 ID 不对应姓名或设备。')
+          .fontSize(11)
+          .fontColor(Constants.COLOR_TEXT_SUB)
+          .textAlign(TextAlign.Start)
+        Text(this.researchExportPreview.length > 0 ? this.researchExportPreview : '暂无导出数据')
+          .fontSize(10)
+          .fontColor('#666666')
+          .maxLines(5)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .textAlign(TextAlign.Start)
+      }
+      .width('100%')
+      .padding(12)
+      .backgroundColor('#F5F6F8')
+      .borderRadius(10)
+      .alignItems(HorizontalAlign.Start)
+
+      Row({ space: 12 }) {
+        Button('复制 JSON')
+          .layoutWeight(1)
+          .height(42)
+          .fontSize(13)
+          .backgroundColor(Constants.COLOR_PRIMARY)
+          .fontColor(Color.White)
+          .borderRadius(21)
+          .onClick(() => {
+            this.copyResearchData('json');
+          })
+        Button('复制 CSV')
+          .layoutWeight(1)
+          .height(42)
+          .fontSize(13)
+          .backgroundColor(Color.White)
+          .fontColor(Constants.COLOR_PRIMARY)
+          .borderRadius(21)
+          .border({ width: 1, color: Constants.COLOR_PRIMARY })
+          .onClick(() => {
+            this.copyResearchData('csv');
+          })
+      }
+      .width('100%')
+
+      Text('关闭开关后停止新增记录，既有匿名事件仍可导出。请勿把研究数据与姓名、学号等信息合并。')
+        .fontSize(11)
+        .fontColor('#999999')
         .textAlign(TextAlign.Start)
     }
     .width('100%')

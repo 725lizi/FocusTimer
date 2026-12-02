@@ -9,6 +9,7 @@ import { FocusSessionStore } from '../common/FocusSessionStore';
 import { ApiKeyStore } from '../services/ai/ApiKeyStore';
 import { EmbeddingKeyStore } from '../services/rag/EmbeddingKeyStore';
 import { RagRuntime } from '../services/rag/RagRuntime';
+import { ResearchModeStore } from '../common/ResearchModeStore';
 
 const DOMAIN = 0x0001;
 const TAG = "FocusTimer";
@@ -47,6 +48,10 @@ export default class EntryAbility extends UIAbility {
     ContinuationManager.getInstance().init(this.context);
     // 初始化专注记录仓库（统一专注会话读写入口）
     FocusSessionStore.getInstance().init(this.context);
+    ResearchModeStore.getInstance().init(this.context);
+    ResearchModeStore.getInstance().load().catch((err: Object) => {
+      hilog.warn(DOMAIN, TAG, '研究模式设置加载失败: ' + JSON.stringify(err));
+    });
 
     // 初始化 AI Key 存储（应用沙箱）；异步载入已保存的 Key/开关，不阻塞启动，失败内部已兜底
     ApiKeyStore.getInstance().init(this.context);
