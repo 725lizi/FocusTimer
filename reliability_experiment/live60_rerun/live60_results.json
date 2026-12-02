@@ -1,0 +1,44 @@
+{
+  "experiment": "DeepSeek真实API补跑60次",
+  "runAt": "2026-11-18T02:23:53.546Z",
+  "model": "deepseek-chat",
+  "declaration": "本数据为2026-11-18补跑记录：30次结构化提示、30次普通提示；不覆盖历史60条样本，也不使用离线样本冒充真实调用。",
+  "structured": {
+    "batch": "structured",
+    "total": 30,
+    "g0RawParse": 30,
+    "g1SoftSchema": 30,
+    "g2HardUsable": 30,
+    "g3FinalUsable": 30,
+    "direct": 30,
+    "repaired": 0,
+    "ruleFallback": 0,
+    "p50LatencyMs": 1616.627700000001,
+    "p95LatencyMs": 2227.2324999999983
+  },
+  "bare": {
+    "batch": "bare",
+    "total": 30,
+    "g0RawParse": 0,
+    "g1SoftSchema": 0,
+    "g2HardUsable": 0,
+    "g3FinalUsable": 30,
+    "direct": 0,
+    "repaired": 0,
+    "ruleFallback": 30,
+    "p50LatencyMs": 2976.512300000002,
+    "p95LatencyMs": 3733.9040999999997
+  },
+  "overall": {
+    "total": 60,
+    "g0RawParse": 30,
+    "g1SoftSchema": 30,
+    "g2HardUsable": 30,
+    "g3FinalUsable": 60,
+    "direct": 30,
+    "repaired": 0,
+    "ruleFallback": 30,
+    "p50LatencyMs": 2227.2324999999983,
+    "p95LatencyMs": 3364.2040999999736
+  }
+}

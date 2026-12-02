@@ -1,0 +1,14 @@
+$ node verify_live_independent.mjs
+PASS  run 总数 = 20
+PASS  全部 HTTP 200
+PASS  独立判定与产物完全一致（20 条）
+PASS  独立事实核对与产物完全一致
+PASS  独立三类：direct=20 / repaired=0 / fail=0
+PASS  独立来源：llm=20 / rule=0
+PASS  独立事实一致：196/196 = 100%
+PASS  独立 p50 = 1362.1 与产物 1362.1 一致
+PASS  独立 p95 = 1833.7 与产物 1833.7 一致
+PASS  产物 noKeyStored = true
+
+独立复核完成：PASS 10 项，FAIL 0 项
+独立 p50=1362.1ms  p95=1833.7ms  事实=196/196

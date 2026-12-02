@@ -1,0 +1,2 @@
+# 可复现实验包统一使用 LF，避免 Windows 检出换行转换改变 SHA-256。
+* text=auto eol=lf

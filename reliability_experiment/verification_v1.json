@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": "reproducibility-v1",
+  "ranAt": "2026-12-02T07:16:13.130Z",
+  "declaration": "本入口只执行离线合成实验和对既有原始记录的独立复核；不会运行 deepseek_bench.mjs、doubao_bench.mjs、live_api_test_doubao.mjs 或 live60_rerun.mjs，不读取 API Key，不发起网络请求。真实 API 数字属于历史已保存批次，不是本次重新联网产生。",
+  "environment": {
+    "node": "v22.23.2",
+    "platform": "win32",
+    "arch": "x64",
+    "projectCommit": "fa9472d2da1ce14d38e8335e8a8a0bba2397332a",
+    "projectBranch": "feature/reproducible-experiment-v1"
+  },
+  "stepCount": 8,
+  "passedSteps": 8,
+  "failedSteps": 0,
+  "deterministicRule": "凡产生派生文件的脚本连续运行两次，逐文件 SHA-256 必须完全一致。",
+  "steps": [
+    {
+      "name": "corpus-validation",
+      "script": "validate_corpus.mjs",
+      "networkAccess": false,
+      "invocations": [
+        {
+          "label": "run1",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/corpus-validation.run1.log"
+        }
+      ],
+      "deterministicOutputs": null,
+      "passed": true,
+      "durationMs": 84.133
+    },
+    {
+      "name": "offline-ablation",
+      "script": "ablation_g0g3.mjs",
+      "networkAccess": false,
+      "invocations": [
+        {
+          "label": "run1",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/offline-ablation.run1.log"
+        },
+        {
+          "label": "run2",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/offline-ablation.run2.log"
+        }
+      ],
+      "deterministicOutputs": {
+        "checked": true,
+        "files": [
+          "ablation_results.json",
+          "ablation_table.md"
+        ],
+        "firstHashes": {
+          "ablation_results.json": "769ed7ef18e1262ddbc7e7e6e75a0945bc35c28b04974c28ab0cead209d9f928",
+          "ablation_table.md": "1c1714e7651a5c4e0f95107bac6e31c96cc296a088780edd48accfd2b76a1215"
+        },
+        "secondHashes": {
+          "ablation_results.json": "769ed7ef18e1262ddbc7e7e6e75a0945bc35c28b04974c28ab0cead209d9f928",
+          "ablation_table.md": "1c1714e7651a5c4e0f95107bac6e31c96cc296a088780edd48accfd2b76a1215"
+        }
+      },
+      "passed": true,
+      "durationMs": 198.564
+    },
+    {
+      "name": "offline-fact-check",
+      "script": "fact_check.mjs",
+      "networkAccess": false,
+      "invocations": [
+        {
+          "label": "run1",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/offline-fact-check.run1.log"
+        },
+        {
+          "label": "run2",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/offline-fact-check.run2.log"
+        }
+      ],
+      "deterministicOutputs": {
+        "checked": true,
+        "files": [
+          "fact_check_results.json",
+          "fact_check_report.md"
+        ],
+        "firstHashes": {
+          "fact_check_results.json": "55700fb3b31cc3997b479a8a14edd98d39be7a9b80b2cc218415d14d07bdf21d",
+          "fact_check_report.md": "e4153a0de62395e91cf556f79319ad9f736382fa49fee658a2aba611ffddc06c"
+        },
+        "secondHashes": {
+          "fact_check_results.json": "55700fb3b31cc3997b479a8a14edd98d39be7a9b80b2cc218415d14d07bdf21d",
+          "fact_check_report.md": "e4153a0de62395e91cf556f79319ad9f736382fa49fee658a2aba611ffddc06c"
+        }
+      },
+      "passed": true,
+      "durationMs": 194.613
+    },
+    {
+      "name": "offline-logging",
+      "script": "run_logging.mjs",
+      "networkAccess": false,
+      "invocations": [
+        {
+          "label": "run1",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/offline-logging.run1.log"
+        },
+        {
+          "label": "run2",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/offline-logging.run2.log"
+        }
+      ],
+      "deterministicOutputs": {
+        "checked": true,
+        "files": [
+          "run_logs.json",
+          "failure_cases.json",
+          "failure_cases.md"
+        ],
+        "firstHashes": {
+          "run_logs.json": "475f39eb18379bbac81ffaf33b99644d2e6269c454a5126b70ebb2ac226e52bf",
+          "failure_cases.json": "4b24c2d11d257f9b58bfcf9ffa8e0cd1bbdaea757995124a97fb4313de26e110",
+          "failure_cases.md": "66fc0f751a8f5f21e1c677a97918b56a160ad31cc7b556ff44cff06225dfca75"
+        },
+        "secondHashes": {
+          "run_logs.json": "475f39eb18379bbac81ffaf33b99644d2e6269c454a5126b70ebb2ac226e52bf",
+          "failure_cases.json": "4b24c2d11d257f9b58bfcf9ffa8e0cd1bbdaea757995124a97fb4313de26e110",
+          "failure_cases.md": "66fc0f751a8f5f21e1c677a97918b56a160ad31cc7b556ff44cff06225dfca75"
+        }
+      },
+      "passed": true,
+      "durationMs": 191.718
+    },
+    {
+      "name": "independent-offline-verification",
+      "script": "verify_fact_log_independent.mjs",
+      "networkAccess": false,
+      "invocations": [
+        {
+          "label": "run1",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/independent-offline-verification.run1.log"
+        }
+      ],
+      "deterministicOutputs": null,
+      "passed": true,
+      "durationMs": 86.892
+    },
+    {
+      "name": "independent-live20-verification",
+      "script": "verify_live_independent.mjs",
+      "networkAccess": false,
+      "invocations": [
+        {
+          "label": "run1",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/independent-live20-verification.run1.log"
+        }
+      ],
+      "deterministicOutputs": null,
+      "passed": true,
+      "durationMs": 80.85
+    },
+    {
+      "name": "independent-live60-verification",
+      "script": "verify_live60_independent.mjs",
+      "networkAccess": false,
+      "invocations": [
+        {
+          "label": "run1",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/independent-live60-verification.run1.log"
+        },
+        {
+          "label": "run2",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/independent-live60-verification.run2.log"
+        }
+      ],
+      "deterministicOutputs": {
+        "checked": true,
+        "files": [
+          "live60_rerun/live60_independent_verification.json"
+        ],
+        "firstHashes": {
+          "live60_rerun/live60_independent_verification.json": "042d873ed966901d7f907ef680049b706e274f32bd120b677b53fe69408cfaa5"
+        },
+        "secondHashes": {
+          "live60_rerun/live60_independent_verification.json": "042d873ed966901d7f907ef680049b706e274f32bd120b677b53fe69408cfaa5"
+        }
+      },
+      "passed": true,
+      "durationMs": 186.497
+    },
+    {
+      "name": "research-snapshot-verification",
+      "script": "verify_research_snapshot.mjs",
+      "networkAccess": false,
+      "invocations": [
+        {
+          "label": "run1",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/research-snapshot-verification.run1.log"
+        },
+        {
+          "label": "run2",
+          "exitCode": 0,
+          "signal": null,
+          "error": null,
+          "log": "verification_logs_v1/research-snapshot-verification.run2.log"
+        }
+      ],
+      "deterministicOutputs": {
+        "checked": true,
+        "files": [
+          "device_research_mode_verification.json"
+        ],
+        "firstHashes": {
+          "device_research_mode_verification.json": "13328ae7fc10efd821c88bc9804d1717b6f8749ff2a97d5e6cf4cd6ce8bee1ba"
+        },
+        "secondHashes": {
+          "device_research_mode_verification.json": "13328ae7fc10efd821c88bc9804d1717b6f8749ff2a97d5e6cf4cd6ce8bee1ba"
+        }
+      },
+      "passed": true,
+      "durationMs": 161.179
+    }
+  ],
+  "result": "PASS"
+}

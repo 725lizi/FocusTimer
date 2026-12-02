@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": "reproducibility-v1",
+  "generatedAt": "2026-12-02T07:26:57.920Z",
+  "pathBase": "repository-root",
+  "applicationBaselineCommit": "fa9472d2da1ce14d38e8335e8a8a0bba2397332a",
+  "hashAlgorithm": "SHA-256",
+  "selfExclusion": "manifest_v1.json 不对自身计算哈希；修改任何清单内文件后需重新运行 build_manifest_v1.mjs。",
+  "fileCount": 64,
+  "files": [
+    {
+      "path": "entry/src/main/ets/common/ResearchModeStore.ets",
+      "origin": "source",
+      "evidenceType": "application-source",
+      "role": "fa9472d研究条件与匿名记录应用侧指纹",
+      "bytes": 5626,
+      "sha256": "9953e096866af7548d806c63c66ce80f782c6264088763a151788c2c9ad2c597"
+    },
+    {
+      "path": "entry/src/main/ets/pages/Statistics.ets",
+      "origin": "source",
+      "evidenceType": "application-source",
+      "role": "fa9472d研究条件与匿名记录应用侧指纹",
+      "bytes": 38234,
+      "sha256": "8cb413e75d3ac884239fc3aaaca9f47b10a41eb1ec29ecfd5b39a2da9d2230e9"
+    },
+    {
+      "path": "entry/src/main/ets/services/ai/AiReportOrchestrator.ets",
+      "origin": "source",
+      "evidenceType": "application-source",
+      "role": "fa9472d研究条件与匿名记录应用侧指纹",
+      "bytes": 5559,
+      "sha256": "76073cd38125cb96d098bdc17ce18eb9a9739fce0a3d909b64d02168b0eff8d2"
+    },
+    {
+      "path": "entry/src/main/ets/services/ExperimentCondition.ets",
+      "origin": "source",
+      "evidenceType": "application-source",
+      "role": "fa9472d研究条件与匿名记录应用侧指纹",
+      "bytes": 1071,
+      "sha256": "d89fe3e5c92bd8b72e104b6769b9313dc92627d643945ee445f72a0ab60b0a62"
+    },
+    {
+      "path": "entry/src/main/ets/services/ResearchEventCodec.ets",
+      "origin": "source",
+      "evidenceType": "application-source",
+      "role": "fa9472d研究条件与匿名记录应用侧指纹",
+      "bytes": 5182,
+      "sha256": "8b300cbbaf4f51dca3d082fe3c85b4ce9f7ca33594056cdbff9610d21f4b7231"
+    },
+    {
+      "path": "entry/src/test/ResearchMode.test.ets",
+      "origin": "source",
+      "evidenceType": "application-source",
+      "role": "fa9472d研究条件与匿名记录应用侧指纹",
+      "bytes": 5887,
+      "sha256": "4284be39a63eca8451c49bf0b448263f21f139af92b151755b1ecccbf206e150"
+    },
+    {
+      "path": "reliability_experiment/.gitattributes",
+      "origin": "configuration",
+      "evidenceType": "package-tooling",
+      "role": "固定LF换行，保护跨平台文件指纹",
+      "bytes": 108,
+      "sha256": "72ca21ab82faceb72a4fc8931e234ae9747310cb6e13e09116c611ed3c3e35c2"
+    },
+    {
+      "path": "reliability_experiment/ablation_g0g3.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 29791,
+      "sha256": "237e09e02afec8e7251c314f53685730473d11518a5d2c7620e34cfa8495ea33"
+    },
+    {
+      "path": "reliability_experiment/ablation_results.json",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 39373,
+      "sha256": "769ed7ef18e1262ddbc7e7e6e75a0945bc35c28b04974c28ab0cead209d9f928"
+    },
+    {
+      "path": "reliability_experiment/ablation_table.md",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 7002,
+      "sha256": "1c1714e7651a5c4e0f95107bac6e31c96cc296a088780edd48accfd2b76a1215"
+    },
+    {
+      "path": "reliability_experiment/application_test_result_259.txt",
+      "origin": "raw",
+      "evidenceType": "application-test",
+      "role": "fa9472d应用版本259项单元测试原始报告",
+      "bytes": 16123,
+      "sha256": "81ed6738145e8d8211beffd41532fdebe91bc9c010889bd31169699583681add"
+    },
+    {
+      "path": "reliability_experiment/bench_core.mjs",
+      "origin": "script",
+      "evidenceType": "historical-online-generator",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 20550,
+      "sha256": "b395ad4e7d6057656ebc99564c576ce24050540ab9c475417201827ec8a5c53e"
+    },
+    {
+      "path": "reliability_experiment/bench_fixtures.json",
+      "origin": "raw",
+      "evidenceType": "synthetic-offline",
+      "role": "真实API批次使用的5份人工合成底稿",
+      "bytes": 2604,
+      "sha256": "d30c5dcb35e0cfbf31e5f1a7e47c25120058c3622472536a2fb1292e90be1f45"
+    },
+    {
+      "path": "reliability_experiment/build_manifest_v1.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 5716,
+      "sha256": "a4fab68c00a717688199d49d0ad09d953fe2e6581af26819ae333bd4ad696d9e"
+    },
+    {
+      "path": "reliability_experiment/deepseek_bench_report.md",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 2272,
+      "sha256": "ef6d18c12ce8bbd2a6d93fc646c72039467c5a05cd34e5ff0d0ba3bd0ddd9e89"
+    },
+    {
+      "path": "reliability_experiment/deepseek_bench_results.json",
+      "origin": "raw+derived",
+      "evidenceType": "real-api-record",
+      "role": "20次真实API原始响应、逐条判定与汇总",
+      "bytes": 38148,
+      "sha256": "53e1d6be4cc4729c34cc9d0c170a498e978685bfb0b635b0b2c976c366c58a16"
+    },
+    {
+      "path": "reliability_experiment/deepseek_bench.mjs",
+      "origin": "script",
+      "evidenceType": "historical-online-generator",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 1553,
+      "sha256": "1c8653a8e4b563ce8d60cfaa23a6c33cc202781794d4952dbc9a57d034e15f75"
+    },
+    {
+      "path": "reliability_experiment/device_offline_verification.md",
+      "origin": "raw-narrative",
+      "evidenceType": "device-record",
+      "role": "API 24真实网络不可达降级验证记录",
+      "bytes": 3352,
+      "sha256": "8312e53df9baf5a686e8dd3702774c3492638e0c683d8a3e5f284792b2c8c034"
+    },
+    {
+      "path": "reliability_experiment/device_regression_verification.md",
+      "origin": "raw-narrative",
+      "evidenceType": "historical-device-record",
+      "role": "早期API 24设备回归记录，非当前版本结论",
+      "bytes": 5438,
+      "sha256": "8e6ee407faf31600e535a05028ec19f239346505756a8cbe150c52cdf480de1b"
+    },
+    {
+      "path": "reliability_experiment/device_research_mode_snapshot.xml",
+      "origin": "raw",
+      "evidenceType": "device-system-event",
+      "role": "Pura26研究模式5条匿名系统事件快照",
+      "bytes": 1950,
+      "sha256": "02de15d37212f30054770e45ddc27c34a03be4cccb6ebe16097c57d4c50cd644"
+    },
+    {
+      "path": "reliability_experiment/device_research_mode_verification.json",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 1182,
+      "sha256": "13328ae7fc10efd821c88bc9804d1717b6f8749ff2a97d5e6cf4cd6ce8bee1ba"
+    },
+    {
+      "path": "reliability_experiment/error_codes.md",
+      "origin": "documentation",
+      "evidenceType": "evidence-boundary",
+      "role": "运行、指标口径或证据边界说明",
+      "bytes": 4870,
+      "sha256": "5528c8b1125f737fe16dc346d6562a908f462ccf0bed4188173ad508f1a63f91"
+    },
+    {
+      "path": "reliability_experiment/fact_check_report.md",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 4081,
+      "sha256": "e4153a0de62395e91cf556f79319ad9f736382fa49fee658a2aba611ffddc06c"
+    },
+    {
+      "path": "reliability_experiment/fact_check_results.json",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 73265,
+      "sha256": "55700fb3b31cc3997b479a8a14edd98d39be7a9b80b2cc218415d14d07bdf21d"
+    },
+    {
+      "path": "reliability_experiment/fact_check.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 23780,
+      "sha256": "fa8ce735a4cc02aee85b40362eada6d80bad2667fdb37bd86a8073c2a2fc639e"
+    },
+    {
+      "path": "reliability_experiment/failure_cases.json",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 46147,
+      "sha256": "4b24c2d11d257f9b58bfcf9ffa8e0cd1bbdaea757995124a97fb4313de26e110"
+    },
+    {
+      "path": "reliability_experiment/failure_cases.md",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 9924,
+      "sha256": "66fc0f751a8f5f21e1c677a97918b56a160ad31cc7b556ff44cff06225dfca75"
+    },
+    {
+      "path": "reliability_experiment/fault_corpus.jsonl",
+      "origin": "raw",
+      "evidenceType": "synthetic-offline",
+      "role": "80条人工合成故障样本：60条内容、20条网络",
+      "bytes": 60594,
+      "sha256": "30f625c3757f161cecdea471806513eef39dc12f83e1ab3889047e5f142dae00"
+    },
+    {
+      "path": "reliability_experiment/live60_rerun.mjs",
+      "origin": "script",
+      "evidenceType": "historical-online-generator",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 10044,
+      "sha256": "708632a6123cb62858e9181dcda19772eca5887101608e401b80fc0a4d03b5d2"
+    },
+    {
+      "path": "reliability_experiment/live60_rerun/live60_independent_verification.json",
+      "origin": "derived",
+      "evidenceType": "real-api-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 2992,
+      "sha256": "042d873ed966901d7f907ef680049b706e274f32bd120b677b53fe69408cfaa5"
+    },
+    {
+      "path": "reliability_experiment/live60_rerun/live60_raw.jsonl",
+      "origin": "raw",
+      "evidenceType": "real-api-record",
+      "role": "60次真实API原始响应最小记录",
+      "bytes": 83377,
+      "sha256": "10a7f68ee790a9af41afce6cec657b565ac2a02bdb7267eb044d0f0f69cd2744"
+    },
+    {
+      "path": "reliability_experiment/live60_rerun/live60_records.json",
+      "origin": "raw+derived",
+      "evidenceType": "real-api-record",
+      "role": "60次真实API完整响应、耗时与逐条判定",
+      "bytes": 112721,
+      "sha256": "c6593987e03811de4f9451c4463645ca63f56a7bdf93cfc36c1c1a20bdecff1a"
+    },
+    {
+      "path": "reliability_experiment/live60_rerun/live60_report.md",
+      "origin": "derived",
+      "evidenceType": "real-api-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 1582,
+      "sha256": "4128d95770d1c3eb06104a7283b9e7396655dd6152653f18c75f11512c86a4d2"
+    },
+    {
+      "path": "reliability_experiment/live60_rerun/live60_results.json",
+      "origin": "derived",
+      "evidenceType": "real-api-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 1149,
+      "sha256": "cb213730e4bba85d03ab771d5c9aa4b590ed2805b4ba3f51fbbed5c0202350e5"
+    },
+    {
+      "path": "reliability_experiment/live60_rerun/verify_live60.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 1028,
+      "sha256": "236439c4069ec66b7cfa6a90bfc38192da249c0bd7a174a0e620f7395112c240"
+    },
+    {
+      "path": "reliability_experiment/metrics_summary.md",
+      "origin": "documentation",
+      "evidenceType": "evidence-boundary",
+      "role": "运行、指标口径或证据边界说明",
+      "bytes": 3937,
+      "sha256": "0a7303b67fa33a0618dc46706144937fed43a843ce15b90a25edeb3e77c297f8"
+    },
+    {
+      "path": "reliability_experiment/reliability_engine.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 18907,
+      "sha256": "6fce6026212b8499bc87e9e5cdf43edf8a16ea3b32640c58a8b7401f11e38246"
+    },
+    {
+      "path": "reliability_experiment/reliability_experiment_readme.md",
+      "origin": "documentation",
+      "evidenceType": "evidence-boundary",
+      "role": "运行、指标口径或证据边界说明",
+      "bytes": 25630,
+      "sha256": "046b92c0fbde6da2bfb465044aceafe56721d11cf7de6a887707403872514ffc"
+    },
+    {
+      "path": "reliability_experiment/REPRODUCIBILITY_v1.md",
+      "origin": "documentation",
+      "evidenceType": "evidence-boundary",
+      "role": "运行、指标口径或证据边界说明",
+      "bytes": 10813,
+      "sha256": "450b0465c9bd4857107722423fa33e602d29d1a5cbc7d736f12b38190155076e"
+    },
+    {
+      "path": "reliability_experiment/rq_evidence_map_v1.md",
+      "origin": "documentation",
+      "evidenceType": "evidence-boundary",
+      "role": "运行、指标口径或证据边界说明",
+      "bytes": 11322,
+      "sha256": "aac996c6785e049261ad0aa0cd5c5059914812195313d64dc5af41bd86cce3d6"
+    },
+    {
+      "path": "reliability_experiment/run_logging.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 21987,
+      "sha256": "8404c0844e646a1c13faceded193dfd5fe89ea4663792c02f85377ef7fdbb411"
+    },
+    {
+      "path": "reliability_experiment/run_logs.json",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 33814,
+      "sha256": "475f39eb18379bbac81ffaf33b99644d2e6269c454a5126b70ebb2ac226e52bf"
+    },
+    {
+      "path": "reliability_experiment/run_reproducibility_v1.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 4931,
+      "sha256": "51ea44d2d10e634c78c92be2c10bbb2f12960ffaeb15aecd5b020d5416eeb5cc"
+    },
+    {
+      "path": "reliability_experiment/summary_fixture.json",
+      "origin": "raw",
+      "evidenceType": "synthetic-offline",
+      "role": "离线内容样本与规则树的固定数字底稿",
+      "bytes": 1481,
+      "sha256": "1a9817f61bb5fb4715f2833c03380430481582c9905f1583b54e08f8cb637073"
+    },
+    {
+      "path": "reliability_experiment/validate_corpus.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 16370,
+      "sha256": "a9ed79b66e4f5e1529426cb984dd9b42d2f0aacf99eb257a2c31dc37e48e3845"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/corpus-validation.run1.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 2353,
+      "sha256": "762a8b0de30ecdd9291489ce3f3546a8b91a60e4f970b45b9ec75e9264b96655"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/independent-live20-verification.run1.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 538,
+      "sha256": "760cfd3d02d943a3fb5b466e040c2774d300c340a8a0a3797b12b9f662134437"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/independent-live60-verification.run1.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 751,
+      "sha256": "890c6b75b708fa68c82c566041f494852dc27ddbc8e800cce4d04770a9f865a2"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/independent-live60-verification.run2.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 751,
+      "sha256": "890c6b75b708fa68c82c566041f494852dc27ddbc8e800cce4d04770a9f865a2"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/independent-offline-verification.run1.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 1221,
+      "sha256": "099f00b9f70ee656588edaff04d7aff8c24b32fdc7d3aa4dc5df7d3393bac37b"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/offline-ablation.run1.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 2973,
+      "sha256": "70dfd2a4c9ba5c1d28035f2839f8f9e6f4dff9fc77e5fddfef713d954693bb83"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/offline-ablation.run2.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 2973,
+      "sha256": "70dfd2a4c9ba5c1d28035f2839f8f9e6f4dff9fc77e5fddfef713d954693bb83"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/offline-fact-check.run1.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 1654,
+      "sha256": "19c6d6e4bb185841a6d5bec74d5adde1f270830a3b38e4dd25856a9fa7e04b2e"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/offline-fact-check.run2.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 1654,
+      "sha256": "19c6d6e4bb185841a6d5bec74d5adde1f270830a3b38e4dd25856a9fa7e04b2e"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/offline-logging.run1.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 2430,
+      "sha256": "8f42576573a9ec3c4f2ad84c7284bad4f334e06fac0c261fa22f29e3f1c5a87f"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/offline-logging.run2.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 2430,
+      "sha256": "8f42576573a9ec3c4f2ad84c7284bad4f334e06fac0c261fa22f29e3f1c5a87f"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/research-snapshot-verification.run1.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 399,
+      "sha256": "eaeabcf797902ebf05095d00e4eef41531d275dd6916d3461f96118f4c6fe66b"
+    },
+    {
+      "path": "reliability_experiment/verification_logs_v1/research-snapshot-verification.run2.log",
+      "origin": "verification-log",
+      "evidenceType": "offline-verification",
+      "role": "本次统一入口真实运行日志",
+      "bytes": 399,
+      "sha256": "eaeabcf797902ebf05095d00e4eef41531d275dd6916d3461f96118f4c6fe66b"
+    },
+    {
+      "path": "reliability_experiment/verification_v1.json",
+      "origin": "derived",
+      "evidenceType": "offline-derived",
+      "role": "由原始数据生成或独立复核的结果",
+      "bytes": 8261,
+      "sha256": "070ef9c996ca461da4962c31492e04d6ccda6ab8ce1c1d164ae77e6acaeeef92"
+    },
+    {
+      "path": "reliability_experiment/verify_fact_log_independent.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 7639,
+      "sha256": "8d26430551155fa6bbead2bf2b8e9477cf10a7d4eb43db73f14f3456d3f90072"
+    },
+    {
+      "path": "reliability_experiment/verify_live_independent.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 5696,
+      "sha256": "0c328efaff6bbfc41e54aa585dc0420606a41f1d78e0504bed4930d4ebbf5d97"
+    },
+    {
+      "path": "reliability_experiment/verify_live60_independent.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 9400,
+      "sha256": "c070ef9c2e326504e51695e0526e37b95a3992dfbd17a9a9e54605b0bbfdf4b8"
+    },
+    {
+      "path": "reliability_experiment/verify_manifest_v1.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 1452,
+      "sha256": "b00a6f539e6123d9479d4d507c6ce6ae8da1d0a014d521a542fb15f27cde5b44"
+    },
+    {
+      "path": "reliability_experiment/verify_research_snapshot.mjs",
+      "origin": "script",
+      "evidenceType": "offline-reproduction",
+      "role": "复现、独立复核或历史数据生成脚本",
+      "bytes": 4010,
+      "sha256": "01d0a1f0862b7bd5253bba01878ffc6cf187251f8b141441148b71d0a07a976c"
+    }
+  ]
+}

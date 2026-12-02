@@ -1,0 +1,23 @@
+$ node verify_fact_log_independent.mjs
+--- Part 1 独立复算事实核查 ---
+我的白名单: 0,1,2,3,30,40,50,80,100,150
+我的计数: 声明 344 不一致 0 完全一致树 60 | 类型 {"number":256,"subject":56,"direction":32} | 云端 51 规则 9
+PASS 独立复算：344 条声明、0 不一致
+PASS 独立复算：60 棵完全一致树（云端51/规则9）
+PASS 独立复算分类：number256/subject56/direction32
+PASS fact_check_results.json 总声明数与一致率与独立复算一致
+PASS fact_check_results.json 完全一致树数与独立复算一致
+PASS 白名单内容与独立生成完全相同
+PASS 反向测试：独立逻辑能抓到白名单外数字 999
+--- Part 2 独立核对日志/案例库 ---
+PASS run_logs 恰好 80 条
+PASS 80 条日志 id 与 corpus 完全对应、无重复无遗漏
+PASS 内容日志 direct27/repaired24/rule9
+PASS 网络日志 降级18/cancelled2
+PASS 抽查 6 条日志 outcome 与原始样本独立判定一致
+PASS 失败案例库恰好 53 条
+PASS 案例库不含任何 direct 案例
+PASS 案例库 id 集合 = 日志中所有非 direct 样本
+PASS 内容案例附 raw、网络案例无 raw
+-------------------------------------------
+ALL INDEPENDENT CHECKS PASSED

@@ -1,0 +1,8 @@
+$ node verify_research_snapshot.mjs
+PASS 快照包含可解析的匿名事件数组
+PASS 事件只含固定匿名字段，id 唯一，类型与条件合法
+PASS 快照包含 5 条事件 — 实际 5
+PASS 前 3 条为 ai_normal 计时事件
+PASS 后 2 条为 fault_fallback 的报告请求与完成事件
+PASS 模拟故障完成事件透明标记 rule 来源
+研究模式快照复核：6/6 项通过
