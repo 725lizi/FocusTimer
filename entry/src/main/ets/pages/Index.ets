@@ -14,6 +14,8 @@ import { FocusModeManager } from '../common/FocusModeManager';
 import { SedentaryReminderManager } from '../common/SedentaryReminderManager';
 import { GlobalContext } from '../common/GlobalContext';
 import { DatabaseHelper } from '../common/DatabaseHelper';
+import { ResearchModeStore } from '../common/ResearchModeStore';
+import { ResearchEventResult, ResearchEventType } from '../services/ResearchEventCodec';
 
 import EntryFormAbility from '../entryformability/EntryFormAbility';
 import { BottomNavBar } from '../components/BottomNavBar';
@@ -369,6 +371,17 @@ struct Index {
     }
   }
 
+  private recordResearchEvent(eventType: ResearchEventType, result: ResearchEventResult): void {
+    ResearchModeStore.getInstance().record(
+      eventType,
+      result,
+      'timer',
+      Math.max(0, this.totalSecond - this.currentSecond),
+      this.totalSecond,
+      this.timerEngine.pauseCount
+    );
+  }
+
   private toggleTimer(): void {
     if (this.isRunning) {
       this.pauseTimer();
@@ -399,6 +412,7 @@ struct Index {
     this.timerEngine.start();
     this.syncFromEngine();
     this.sessionStartTime = Date.now();
+    this.recordResearchEvent('focus_start', 'started');
     this.saveContinuationState();
     if (this.focusMode) {
       FocusModeManager.getInstance().startFocusMode(Math.floor(this.totalSecond / 60));
@@ -429,6 +443,7 @@ struct Index {
   private pauseTimer(): void {
     this.timerEngine.pause();
     this.syncFromEngine();
+    this.recordResearchEvent('focus_pause', 'paused');
     this.stopRunningSideEffects();
     // 暂停：推送本次已专注时长，桌面卡片显示「已暂停」
     this.pushCardSnapshot('paused');
@@ -438,6 +453,7 @@ struct Index {
   private completeTimer(): void {
     this.timerEngine.complete();
     this.syncFromEngine();
+    this.recordResearchEvent('focus_complete', 'completed');
     this.stopRunningSideEffects();
     // 完成：推送本次实际时长，桌面卡片显示「已完成」
     this.pushCardSnapshot('done');
@@ -450,6 +466,7 @@ struct Index {
     }
     FocusModeManager.getInstance().stopFocusMode();
     SedentaryReminderManager.getInstance().stopMonitoring();
+    this.recordResearchEvent('focus_reset', 'reset');
     // 引擎 reset 内部暂停一次（中断计数 +1，与历史行为一致）、剩余回满并清除休息提醒标记
     this.timerEngine.reset();
     this.syncFromEngine();
