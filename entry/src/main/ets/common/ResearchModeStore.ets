@@ -10,18 +10,21 @@ import {
   ResearchEventSource,
   ResearchEventType
 } from '../services/ResearchEventCodec';
+import { ExperimentCondition, ExperimentConditionPolicy } from '../services/ExperimentCondition';
 
 const DOMAIN: number = 0x0001;
 const TAG: string = 'ResearchModeStore';
 const PREFS_NAME: string = 'research_mode';
 const KEY_ENABLED: string = 'enabled';
 const KEY_EVENTS: string = 'events';
+const KEY_EXPERIMENT_CONDITION: string = 'experimentCondition';
 const MAX_EVENTS: number = 5000;
 
 export class ResearchModeStore {
   private static instance: ResearchModeStore | null = null;
   private context: Context | null = null;
   private enabled: boolean = false;
+  private experimentCondition: ExperimentCondition = 'ai_normal';
   private events: ResearchEvent[] = [];
   private sequence: number = 0;
 
@@ -46,11 +49,14 @@ export class ResearchModeStore {
     }
     try {
       this.enabled = (await prefs.get(KEY_ENABLED, false)) as boolean;
+      const storedCondition = (await prefs.get(KEY_EXPERIMENT_CONDITION, 'ai_normal')) as string;
+      this.experimentCondition = ExperimentConditionPolicy.normalize(storedCondition);
       const raw = (await prefs.get(KEY_EVENTS, '[]')) as string;
       this.events = ResearchEventCodec.parseEvents(raw);
       this.sequence = this.events.length;
     } catch (err) {
       this.enabled = false;
+      this.experimentCondition = 'ai_normal';
       this.events = [];
       hilog.warn(DOMAIN, TAG, '研究模式读取失败，保持关闭: %{public}s', JSON.stringify(err));
     }
@@ -58,6 +64,30 @@ export class ResearchModeStore {
 
   public isEnabledSync(): boolean {
     return this.enabled;
+  }
+
+  public getExperimentConditionSync(): ExperimentCondition {
+    return this.experimentCondition;
+  }
+
+  public getEffectiveExperimentConditionSync(): ExperimentCondition {
+    return ExperimentConditionPolicy.resolve(this.enabled, this.experimentCondition);
+  }
+
+  public async setExperimentCondition(condition: string): Promise<void> {
+    this.experimentCondition = ExperimentConditionPolicy.normalize(condition);
+    const prefs = await this.getPrefs();
+    if (prefs === null) {
+      this.experimentCondition = 'ai_normal';
+      return;
+    }
+    try {
+      await prefs.put(KEY_EXPERIMENT_CONDITION, this.experimentCondition);
+      await prefs.flush();
+    } catch (err) {
+      this.experimentCondition = 'ai_normal';
+      hilog.error(DOMAIN, TAG, '实验条件保存失败: %{public}s', JSON.stringify(err));
+    }
   }
 
   public getEventCountSync(): number {
@@ -107,7 +137,8 @@ export class ResearchModeStore {
         source,
         elapsedSeconds,
         targetSeconds,
-        pauseCount
+        pauseCount,
+        this.experimentCondition
       );
       this.events.push(event);
       if (this.events.length > MAX_EVENTS) {
