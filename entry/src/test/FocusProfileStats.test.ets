@@ -7,6 +7,12 @@ import { FocusFact, FocusProfileStatsResult } from '../main/ets/services/profile
 const NOW: number = new Date(2026, 10, 13, 12, 0, 0, 0).getTime();
 const DAY_MS: number = 24 * 60 * 60 * 1000;
 
+/** 时段归属测试用例：小时数 + 期望的时段稳定标识 */
+interface HourSegmentCase {
+  hour: number;
+  segmentKey: string;
+}
+
 function makeSession(id: string, startTime: number, duration: number, tags: string[],
   isInterrupted: boolean = false, interruptCount: number = 0): StudySession {
   const s: StudySession = {
@@ -147,18 +153,22 @@ export default function focusProfileStatsTest() {
 
     // 9) 时段归属：8 点属清晨、10 点属上午、12 点属午间、20 点属晚间、23 点属深夜
     it('hour_shouldMapToCorrectSegment', 0, () => {
-      const cases: number[][] = [
-        [8, 'dawn'], [10, 'morning'], [12, 'noon'], [20, 'evening'], [23, 'night']
+      const cases: HourSegmentCase[] = [
+        { hour: 8, segmentKey: 'dawn' },
+        { hour: 10, segmentKey: 'morning' },
+        { hour: 12, segmentKey: 'noon' },
+        { hour: 20, segmentKey: 'evening' },
+        { hour: 23, segmentKey: 'night' }
       ];
       for (const c of cases) {
         const t: Date = new Date(2026, 10, 10);
-        t.setHours(c[0], 0, 0, 0);
+        t.setHours(c.hour, 0, 0, 0);
         const r: FocusProfileStatsResult = FocusProfileStats.build(
           [makeSession('h', t.getTime(), 20, ['高数'])], 7, NOW);
         expect(r.segmentShares.length).assertEqual(6);
         let hit: boolean = false;
         for (const seg of r.segmentShares) {
-          if (seg.segmentKey === c[1] && seg.minutes === 20) {
+          if (seg.segmentKey === c.segmentKey && seg.minutes === 20) {
             hit = true;
           }
         }

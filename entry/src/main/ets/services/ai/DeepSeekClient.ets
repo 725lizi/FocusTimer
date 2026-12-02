@@ -6,7 +6,6 @@
 // 网络属于设备相关、无法离线单测，因此把可测的部分都已下沉到纯逻辑类。
 
 import { http } from '@kit.NetworkKit';
-import { util } from '@kit.ArkTS';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { AiConfig } from './AiConfig';
@@ -14,6 +13,7 @@ import { SseChunkParser } from './SseChunkParser';
 import { HttpErrorMapper } from './HttpErrorMapper';
 import { LlmErrorKind } from './ReportStrategy';
 import { ChatCompletionRequest } from './AiChatTypes';
+import { Utf8StreamDecoder } from './Utf8StreamDecoder';
 
 const DOMAIN: number = 0x0001;
 const TAG: string = 'DeepSeekClient';
@@ -34,7 +34,7 @@ interface StreamHttpHeader {
 
 export class DeepSeekClient {
   private activeRequest: http.HttpRequest | null = null;
-  private decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
+  private decoder: Utf8StreamDecoder = new Utf8StreamDecoder();
   // 标记本次请求是否已收尾，保证 onError/onComplete 只触发一次
   private settled: boolean = false;
   private accumulated: string = '';
@@ -49,6 +49,7 @@ export class DeepSeekClient {
   public startStream(apiKey: string, body: ChatCompletionRequest, callbacks: StreamCallbacks,
     baseUrl: string = AiConfig.BASE_URL): void {
     this.cancelInternal(); // 清掉上一次未结束的请求
+    this.decoder.reset(); // 不继承上一次请求未完成的 UTF-8 字节
     this.settled = false;
     this.accumulated = '';
 
@@ -56,18 +57,17 @@ export class DeepSeekClient {
     this.activeRequest = httpRequest;
     const parser: SseChunkParser = new SseChunkParser();
 
-    // 收到一段数据：先用 TextDecoder 解码（decodeWithStream 能跨包拼好“半个汉字”），
-    // 再交给纯逻辑 SseChunkParser 切出增量文本
+    // 先用流式解码器保留并续接不完整 UTF-8 字节，再交给纯逻辑 SseChunkParser 切片。
     httpRequest.on('dataReceive', (data: ArrayBuffer) => {
       try {
-        const chunkText: string = this.decoder.decodeWithStream(new Uint8Array(data));
+        const chunkText: string = this.decoder.decode(new Uint8Array(data));
         const deltas: string[] = parser.feed(chunkText);
         for (let i = 0; i < deltas.length; i++) {
           this.accumulated += deltas[i];
           callbacks.onDelta(deltas[i]);
         }
         if (parser.isDone()) {
-          this.finish(callbacks);
+          this.finish(parser, callbacks);
         }
       } catch (err) {
         hilog.error(DOMAIN, TAG, '解析流式分片失败: ' + JSON.stringify(err));
@@ -76,7 +76,7 @@ export class DeepSeekClient {
 
     // 服务端正常结束
     httpRequest.on('dataEnd', () => {
-      this.finish(callbacks);
+      this.finish(parser, callbacks);
     });
 
     const header: StreamHttpHeader = {
@@ -110,7 +110,7 @@ export class DeepSeekClient {
         return;
       }
       // 200 时正文已通过 dataReceive 流式处理，dataEnd 会负责 finish，这里兜底
-      this.finish(callbacks);
+      this.finish(parser, callbacks);
     });
   }
 
@@ -119,9 +119,18 @@ export class DeepSeekClient {
     this.cancelInternal();
   }
 
-  private finish(callbacks: StreamCallbacks): void {
+  private finish(parser: SseChunkParser, callbacks: StreamCallbacks): void {
     if (this.settled) {
       return;
+    }
+    // 网络流已结束：冲刷解码器内部残留，并继续交给同一个 SSE 解析器。
+    const tailText: string = this.decoder.finish();
+    if (tailText.length > 0) {
+      const tailDeltas: string[] = parser.feed(tailText);
+      for (let i = 0; i < tailDeltas.length; i++) {
+        this.accumulated += tailDeltas[i];
+        callbacks.onDelta(tailDeltas[i]);
+      }
     }
     this.settled = true;
     this.teardown();
