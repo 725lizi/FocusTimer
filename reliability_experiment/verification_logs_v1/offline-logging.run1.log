@@ -1,0 +1,30 @@
+$ node run_logging.mjs
+========================================================================
+结构化日志 + 失败案例库（离线、可复现）—— 合成数据，不代表真实模型
+========================================================================
+口径：日志只记录「判定结果」（direct/repaired/rule/failed），不读真实时钟、不含随机数；
+      错误码取自 HttpErrorMapper / ReportStrategy（8 种 LlmErrorKind）；
+      不计算 p50/p95、不预测真实成功率。
+
+日志总数 80 条（内容类 60 / 网络类 20）
+内容类：direct 27 / repaired 24 / rule 9 / failed 0
+网络类：降级 18 / cancelled 2
+失败案例库 53 条（repaired 24 + rule 9 + 网络降级 18 + cancelled 2）
+
+自检：
+  ✓ 错误码映射反测 —— ✓HTTP 503 → server，✓HTTP 429 → rate_limited，✓HTTP 401 → unauthorized，✓HTTP 403 → unauthorized，✓HTTP 408 → timeout，✓HTTP 422 → bad_request，✓HTTP 200 → network（其余归网络），✓框架码 2300089 → cancelled，✓框架码 2300004 → timeout，✓框架码 2300099 → network
+  ✓ 降级规则反测（只有 cancelled 不降级） —— network:true timeout:true unauthorized:true rate_limited:true server:true bad_request:true empty:true cancelled:false
+  ✓ 网络类 error_kind 与样本一致 —— 20 条全部一致
+  ✓ 日志条数 = 80 —— 实际 80
+  ✓ 内容类 direct 27 / repaired 24 / rule 9 / failed 0 —— {"direct":27,"repaired":24,"rule":9}
+  ✓ 网络类 降级 18 / cancelled 2 —— {"rule":18,"cancelled":2}
+  ✓ 案例库不含 direct 案例 —— direct 案例 0 条
+  ✓ 案例库总数 = 53（24+9+18+2） —— 实际 53
+  ✓ 抽查内容类 S01 —— {"outcome":"direct","finalSource":"llm","fallback":false,"hardOk":true,"softOk":true,"rawLength":556}
+  ✓ 抽查网络类 S40（cancelled） —— {"outcome":"cancelled","finalSource":"failed","fallback":false,"errorKind":"cancelled","frameworkCode":2300089}
+  ✓ 日志顺序（kind → id） —— 按 kind 再按 id 字典序排好
+  ✓ 内容类 hardOk/softOk 与引擎判定一致（抽 5 条） —— B28,B30,S01,S21,S28
+
+已落盘：run_logs.json / failure_cases.json / failure_cases.md
+错误码表 error_codes.md 为人工文档，内容对照源码 HttpErrorMapper.ets，不新造错误码。
+========================================================================

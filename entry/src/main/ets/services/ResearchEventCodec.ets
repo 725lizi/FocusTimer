@@ -1,6 +1,8 @@
 // 负责模型：豆包代码模型
 // 研究事件的数据契约与脱敏导出。这里只允许固定枚举和数值，不接收任何自由文本。
 
+import { ExperimentCondition, ExperimentConditionPolicy } from './ExperimentCondition';
+
 export type ResearchEventType =
   'focus_start' | 'focus_pause' | 'focus_complete' | 'focus_reset' |
   'ai_report_request' | 'ai_report_done';
@@ -18,6 +20,7 @@ export interface ResearchEvent {
   pauseCount: number;
   source: ResearchEventSource;
   result: ResearchEventResult;
+  experimentCondition: ExperimentCondition;
 }
 
 export interface ResearchExportPackage {
@@ -36,7 +39,8 @@ export class ResearchEventCodec {
     source: ResearchEventSource,
     elapsedSeconds: number,
     targetSeconds: number,
-    pauseCount: number
+    pauseCount: number,
+    experimentCondition: string = 'ai_normal'
   ): ResearchEvent {
     return {
       eventId: eventId,
@@ -46,7 +50,8 @@ export class ResearchEventCodec {
       targetSeconds: ResearchEventCodec.nonNegativeInt(targetSeconds),
       pauseCount: ResearchEventCodec.nonNegativeInt(pauseCount),
       source: source,
-      result: result
+      result: result,
+      experimentCondition: ExperimentConditionPolicy.normalize(experimentCondition)
     };
   }
 
@@ -66,7 +71,8 @@ export class ResearchEventCodec {
         event.source,
         event.elapsedSeconds,
         event.targetSeconds,
-        event.pauseCount
+        event.pauseCount,
+        event.experimentCondition
       ));
     } catch (err) {
       return [];
@@ -75,7 +81,7 @@ export class ResearchEventCodec {
 
   public static toJson(events: ResearchEvent[]): string {
     const data: ResearchExportPackage = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       eventCount: events.length,
       events: events
     };
@@ -84,7 +90,7 @@ export class ResearchEventCodec {
 
   public static toCsv(events: ResearchEvent[]): string {
     const rows: string[] = [
-      'event_id,timestamp,event_type,elapsed_seconds,target_seconds,pause_count,source,result'
+      'event_id,timestamp,event_type,elapsed_seconds,target_seconds,pause_count,source,result,experiment_condition'
     ];
     events.forEach((event: ResearchEvent) => {
       rows.push([
@@ -95,7 +101,8 @@ export class ResearchEventCodec {
         event.targetSeconds.toString(),
         event.pauseCount.toString(),
         event.source,
-        event.result
+        event.result,
+        event.experimentCondition
       ].join(','));
     });
     return rows.join('\n');

@@ -1,0 +1,15 @@
+$ node verify_live60_independent.mjs
+PASS 完整记录与原始 JSONL 均为 60 条且 id 唯一
+PASS 原始 JSONL 与完整记录逐条一致
+PASS 5 份底稿 × 2 种提示 × 各 6 次
+PASS 60 次均为 HTTP 200
+PASS 耗时均为有限非负数，rawLength 与原始响应一致
+PASS 独立 G0–G3 判定与记录逐项一致
+PASS 60 棵最终树均通过硬结构校验
+PASS 最终树数字均来自对应底稿白名单
+PASS structured 汇总值由原始记录独立重算一致
+PASS bare 汇总值由原始记录独立重算一致
+PASS overall 汇总值由原始记录独立重算一致
+独立复核：11/11 项通过
+总体：G0 30/60；G2 30/60；G3 60/60；p50=2227.2324999999983ms；p95=3364.2040999999736ms
+最终树数字事实：484/484

@@ -14,6 +14,7 @@ import { ApiKeyStore } from '../services/ai/ApiKeyStore';
 import { ReportSource, ReportStatus } from '../services/ai/AiChatTypes';
 import { MarkdownLite, TextSpan } from '../common/MarkdownLite';
 import { ResearchModeStore } from '../common/ResearchModeStore';
+import { ExperimentCondition } from '../services/ExperimentCondition';
 
 /** 统计项接口 */
 interface StatItem {
@@ -67,6 +68,7 @@ struct Statistics {
   @State aiSwitchInSheet: boolean = false;    // 弹层里的 AI 开关
   @State hasKey: boolean = false;             // 当前是否已保存 Key
   @State researchEnabled: boolean = false;
+  @State experimentCondition: ExperimentCondition = 'ai_normal';
   @State researchEventCount: number = 0;
   @State showResearchSettings: boolean = false;
   @State researchExportPreview: string = '';
@@ -80,6 +82,7 @@ struct Statistics {
     ResearchModeStore.getInstance().init(getContext(this));
     await ResearchModeStore.getInstance().load();
     this.researchEnabled = ResearchModeStore.getInstance().isEnabledSync();
+    this.experimentCondition = ResearchModeStore.getInstance().getExperimentConditionSync();
     this.researchEventCount = ResearchModeStore.getInstance().getEventCountSync();
     await this.loadSubjectTags();
 
@@ -259,6 +262,8 @@ struct Statistics {
       this.reportStatus = 'requesting';
       ResearchModeStore.getInstance().record('ai_report_request', 'requested');
 
+      const condition: ExperimentCondition =
+        ResearchModeStore.getInstance().getEffectiveExperimentConditionSync();
       await this.orchestrator.generate(sessions, {
         onStatus: (status: ReportStatus, source: ReportSource, hint: string) => {
           this.reportStatus = status;
@@ -283,7 +288,7 @@ struct Statistics {
             this.reportHint = hint;
           }
         }
-      });
+      }, condition);
     } catch (err) {
       this.reportStatus = 'failed';
       ResearchModeStore.getInstance().record('ai_report_done', 'failed');
@@ -341,6 +346,7 @@ struct Statistics {
     store.init(getContext(this));
     await store.load();
     this.researchEnabled = store.isEnabledSync();
+    this.experimentCondition = store.getExperimentConditionSync();
     this.researchEventCount = store.getEventCountSync();
     this.researchExportPreview = store.exportJson().slice(0, 1200);
     this.showResearchSettings = true;
@@ -351,7 +357,14 @@ struct Statistics {
     await store.setEnabled(enabled);
     this.researchEnabled = store.isEnabledSync();
     this.researchEventCount = store.getEventCountSync();
-    this.showToast(this.researchEnabled ? '研究模式已开启，仅记录固定匿名事件' : '研究模式已关闭');
+    this.showToast(this.researchEnabled ? '研究模式已开启，仅记录固定匿名事件' : '研究模式已关闭，实验条件不再生效');
+  }
+
+  private async onExperimentConditionChange(condition: ExperimentCondition): Promise<void> {
+    const store = ResearchModeStore.getInstance();
+    await store.setExperimentCondition(condition);
+    this.experimentCondition = store.getExperimentConditionSync();
+    this.researchExportPreview = store.exportJson().slice(0, 1200);
   }
 
   private async copyResearchData(format: string): Promise<void> {
@@ -727,7 +740,7 @@ struct Statistics {
       dragBar: true
     })
     .bindSheet($$this.showResearchSettings, this.researchSettingsBuilder(), {
-      height: 500,
+      height: 650,
       dragBar: true
     })
   }
@@ -888,8 +901,47 @@ struct Statistics {
       }
       .width('100%')
 
+      if (this.researchEnabled) {
+        Column({ space: 8 }) {
+          Text('实验条件（关闭研究模式后自动恢复正常流程）')
+            .fontSize(12)
+            .fontColor(Constants.COLOR_TEXT)
+            .textAlign(TextAlign.Start)
+          Button('AI 正常路径')
+            .width('100%')
+            .height(36)
+            .fontSize(13)
+            .backgroundColor(this.experimentCondition === 'ai_normal' ? Constants.COLOR_PRIMARY : Color.White)
+            .fontColor(this.experimentCondition === 'ai_normal' ? Color.White : Constants.COLOR_PRIMARY)
+            .borderRadius(18)
+            .border({ width: 1, color: Constants.COLOR_PRIMARY })
+            .onClick(() => {
+              this.onExperimentConditionChange('ai_normal');
+            })
+          Button('模拟故障 → 透明规则降级')
+            .width('100%')
+            .height(36)
+            .fontSize(13)
+            .backgroundColor(this.experimentCondition === 'fault_fallback' ? Constants.COLOR_PRIMARY : Color.White)
+            .fontColor(this.experimentCondition === 'fault_fallback' ? Color.White : Constants.COLOR_PRIMARY)
+            .borderRadius(18)
+            .border({ width: 1, color: Constants.COLOR_PRIMARY })
+            .onClick(() => {
+              this.onExperimentConditionChange('fault_fallback');
+            })
+          if (this.experimentCondition === 'fault_fallback') {
+            Text('点击 AI 周报时不会发起真实模型请求，将明确标注模拟故障与本地规则来源。')
+              .fontSize(11)
+              .fontColor('#9AA5B1')
+              .textAlign(TextAlign.Start)
+          }
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Start)
+      }
+
       Column({ space: 6 }) {
-        Text('固定字段：事件 ID、时间戳、事件类型、已进行秒数、目标秒数、暂停次数、来源、结果。事件 ID 不对应姓名或设备。')
+        Text('固定字段：事件 ID、时间戳、事件类型、已进行秒数、目标秒数、暂停次数、来源、结果、实验条件。事件 ID 不对应姓名或设备。')
           .fontSize(11)
           .fontColor(Constants.COLOR_TEXT_SUB)
           .textAlign(TextAlign.Start)

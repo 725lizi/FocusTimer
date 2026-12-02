@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "declaration": "这是 Pura26 模拟器研究模式的匿名系统事件快照，不是参与者数据，不用于推断完成率、理解或信任。快照捕获的是模拟故障阶段；XML 中 enabled=true 不表示后续关闭研究模式的最终状态。",
+  "source": "device_research_mode_snapshot.xml",
+  "eventCount": 5,
+  "conditionCounts": {
+    "ai_normal": 3,
+    "fault_fallback": 2
+  },
+  "checks": [
+    {
+      "name": "快照包含可解析的匿名事件数组",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "事件只含固定匿名字段，id 唯一，类型与条件合法",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "快照包含 5 条事件",
+      "passed": true,
+      "detail": "实际 5"
+    },
+    {
+      "name": "前 3 条为 ai_normal 计时事件",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "后 2 条为 fault_fallback 的报告请求与完成事件",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "模拟故障完成事件透明标记 rule 来源",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "result": "PASS"
+}

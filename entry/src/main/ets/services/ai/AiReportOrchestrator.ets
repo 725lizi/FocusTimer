@@ -16,6 +16,7 @@ import { ReportPromptBuilder } from './ReportPromptBuilder';
 import { ReportStrategy, LlmErrorKind } from './ReportStrategy';
 import { HttpErrorMapper } from './HttpErrorMapper';
 import { ReportSource, ReportStatus, ReportStrategyInput } from './AiChatTypes';
+import { ExperimentCondition, ExperimentConditionPolicy } from '../ExperimentCondition';
 
 /** 给界面的回调：状态变化 / 流式增量（累计全文） / 结束（最终文本+来源+提示） */
 export interface AiReportCallbacks {
@@ -31,12 +32,25 @@ export class AiReportOrchestrator {
   // 终态守卫：onError 与 onComplete 可能先后触发，保证只结束一次
   private settled: boolean = false;
 
-  /** 生成周报。sessions 为最近的专注记录，回调驱动界面更新 */
-  public async generate(sessions: StudySession[], callbacks: AiReportCallbacks): Promise<void> {
+  /** 生成周报。sessions 为最近的专注记录，回调驱动界面更新；实验条件默认保持正常路径。 */
+  public async generate(
+    sessions: StudySession[],
+    callbacks: AiReportCallbacks,
+    condition: ExperimentCondition = 'ai_normal'
+  ): Promise<void> {
     this.settled = false;
 
     // 1) 先备好规则版兜底
     this.ruleText = await LearningAnalysisService.getInstance().generateWeeklyReport(sessions);
+
+    // 研究条件为模拟故障时，在读取网络和创建模型客户端之前直接透明降级。
+    if (ExperimentConditionPolicy.isFaultFallback(condition)) {
+      this.settled = true;
+      const hint: string = ExperimentConditionPolicy.faultHint();
+      callbacks.onStatus('fallback', 'rule', hint);
+      callbacks.onDone(this.ruleText, 'rule', hint);
+      return;
+    }
 
     // 2) 收集三个环境条件
     const store: ApiKeyStore = ApiKeyStore.getInstance();
