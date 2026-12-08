@@ -1,0 +1,111 @@
+> hvigor [32mUP-TO-DATE :entry:default@PreBuild...  [39m
+> hvigor [32mFinished :entry:default@CreateModuleInfo... after 1 ms [39m
+> hvigor [32mFinished :entry:default@CreateBuildProfile... after 9 ms [39m
+> hvigor [32mFinished :entry:default@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GenerateUnitTestTemplate...  [39m
+> hvigor [32mFinished :entry:default@GeneratePkgContextInfo... after 19 ms [39m
+> hvigor [32mFinished :entry:default@MergeProfile... after 77 ms [39m
+> hvigor [32mFinished :entry:default@ProcessRouterMap... after 12 ms [39m
+> hvigor [32mFinished :entry:default@ProcessShareConfig... after 8 ms [39m
+> hvigor [32mFinished :entry:default@ProcessStartupConfig... after 3 ms [39m
+> hvigor [32mFinished :entry:default@ProcessProfile... after 270 ms [39m
+> hvigor [32mFinished :entry:default@GenerateLoaderJson... after 39 ms [39m
+> hvigor [32mFinished :entry:default@UnitTestProcessProfile... after 3 ms [39m
+> hvigor [32mFinished :entry:default@ProcessResource... after 23 ms [39m
+> hvigor WARN: Warning: 'module_desc' conflict, first declared.
+at C:\Users\qq959\FocusTimer3\entry\src\main\resources\base\element\string.json
+but declared again.
+at C:\Users\qq959\FocusTimer3\oh_modules\.ohpm\mindmap-harmony@3cwfnwmzot7m++nklnbznpcq0zyjtedeb6ua+dzy86o=\oh_modules\mindmap-harmony\src\main\resources\base\element\string.json
+Warning: 'module_desc' conflict, first declared.
+at C:\Users\qq959\FocusTimer3\entry\src\main\resources\base\element\string.json
+but declared again.
+at C:\Users\qq959\FocusTimer3\entry\.test\default\intermediates\res\default\resource_str\base\element\string.json
+
+> hvigor [32mFinished :entry:default@CompileResource... after 747 ms [39m
+> hvigor [32mFinished :entry:default@ReplaceUnitTestIndexFile... after 5 ms [39m
+> hvigor [32mFinished :entry:default@BuildUnitTestHook... after 1 ms [39m
+> hvigor WARN: WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:62:38
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:63:39
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:64:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:65:43
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:67:20
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:76:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:77:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:86:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:87:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:96:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:97:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:106:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:107:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:117:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:118:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:128:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/ai/ApiKeyStore.ets:129:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/rag/EmbeddingKeyStore.ets:53:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/rag/EmbeddingKeyStore.ets:54:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/rag/EmbeddingKeyStore.ets:63:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/rag/EmbeddingKeyStore.ets:64:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/rag/EmbeddingKeyStore.ets:73:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/rag/EmbeddingKeyStore.ets:74:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/rag/VectorRepository.ets:93:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: C:/Users/qq959/FocusTimer3/entry/src/main/ets/services/rag/VectorRepository.ets:115:12
+ Function may throw exceptions. Special handling is required.
+
+
+> hvigor [32mFinished :entry:default@UnitTestArkTS... after 18 s 698 ms [39m
+> hvigor [32mWindows_NT[39m
+[32m[2026-12-07T22:50:11.302] [INFO] default - [39mFinished write html report
+> hvigor [32mFinished :entry:default@GenerateUnitTestResult... after 9 s 99 ms [39m
+> hvigor [32mFinished :entry:test... after 1 ms [39m
+> hvigor [32mBUILD SUCCESSFUL in 56 s 248 ms [39m
+
+20 tasks in total: 18 executed, 2 up-to-date
+[32m[2026-12-07T22:50:11.394] [INFO] default - [39mFinished file written successfully

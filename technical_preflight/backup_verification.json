@@ -1,0 +1,44 @@
+{
+  "dataClassification": "technical_preflight_only_not_participant_data",
+  "sourceDevice": "Pura26 emulator / HarmonyOS 7.0.0 / API 26",
+  "researchModeEnabledAtCapture": true,
+  "experimentConditionAtCapture": "ai_normal",
+  "eventCount": 15,
+  "schemaVersion": 2,
+  "eventIdsUnique": true,
+  "fixedFieldWhitelistPassed": true,
+  "jsonRereadPassed": true,
+  "csvRereadPassed": true,
+  "conditionCounts": {
+    "ai_normal": 11,
+    "fault_fallback": 4
+  },
+  "sourceCounts": {
+    "timer": 5,
+    "none": 5,
+    "rule": 4,
+    "llm": 1
+  },
+  "eventTypeCounts": {
+    "focus_start": 2,
+    "focus_pause": 1,
+    "focus_reset": 1,
+    "ai_report_request": 5,
+    "ai_report_done": 5,
+    "focus_complete": 1
+  },
+  "files": {
+    "research_mode_2026-12-08.xml": {
+      "bytes": 5455,
+      "sha256": "481EA6C51A80AB1094FF74BEDE6595F16316769EC044C50B3C44EE59490F556B"
+    },
+    "technical_events_2026-12-08.json": {
+      "bytes": 4621,
+      "sha256": "ADE80ABC310DBB0B8B34A4B0D9C044F2109113E1E495BA23B51141A2C9CD101C"
+    },
+    "technical_events_2026-12-08.csv": {
+      "bytes": 1285,
+      "sha256": "48CC21747B81CAC6062A0CA7668F1CC76FE726F6327B497AB8F3BEEED24A84D9"
+    }
+  }
+}

@@ -603,31 +603,40 @@ struct Statistics {
                 .backgroundColor(this.reportSource === 'llm' ? '#6C5CE7' : '#9AA5B1')
                 .borderRadius(8)
                 .padding({ left: 6, right: 6, top: 2, bottom: 2 })
-                .margin({ right: 8 })
+            }
+            .width('100%')
+
+            Row({ space: 8 }) {
               Button('✨ AI生成')
-                .height(28)
+                .layoutWeight(1)
+                .height(32)
                 .fontSize(12)
                 .backgroundColor(Constants.COLOR_PRIMARY)
                 .fontColor(Color.White)
-                .borderRadius(14)
+                .borderRadius(16)
                 .enabled(this.reportStatus !== 'requesting' && this.reportStatus !== 'streaming')
                 .onClick(() => {
                   this.generateAiReport();
                 })
               Button('设置')
-                .height(28)
+                .layoutWeight(1)
+                .height(32)
                 .fontSize(12)
-                .margin({ left: 6 })
                 .backgroundColor(Color.White)
                 .fontColor(Constants.COLOR_PRIMARY)
-                .borderRadius(14)
+                .borderRadius(16)
                 .border({ width: 1, color: Constants.COLOR_PRIMARY })
                 .onClick(() => {
                   this.openAiSettings();
                 })
             }
             .width('100%')
-            .margin({ bottom: 8 })
+            .margin({ top: 8, bottom: 8 })
+            // AI 设置弹层独立绑定到周报操作区，避免与页面根部的其他弹层互相阻塞。
+            .bindSheet($$this.showAiSettings, this.aiSettingsBuilder(), {
+              height: 480,
+              dragBar: true
+            })
 
             // 复盘脑图入口：在线走 DeepSeek 生成，无网 / 无 Key / 坏 JSON 自动降级本地规则树
             Button('🧠 生成复盘脑图')
@@ -733,10 +742,6 @@ struct Statistics {
     .backgroundColor(Constants.COLOR_BG)
     .bindSheet($$this.showShareDialog, this.shareSheetBuilder(), {
       height: 250,
-      dragBar: true
-    })
-    .bindSheet($$this.showAiSettings, this.aiSettingsBuilder(), {
-      height: 480,
       dragBar: true
     })
     .bindSheet($$this.showResearchSettings, this.researchSettingsBuilder(), {
