@@ -190,7 +190,8 @@ struct KnowledgeBase {
       this.rebuildHint = '';
       console.info(`[RAG-Perf] rebuild failed after=${Date.now() - rebuildStart}ms, processedNotes=${noteCount}`);
       this.showToast('重建失败，请检查网络或 Key');
-      console.error('rebuildIndex failed: ' + JSON.stringify(err));
+      const errorDetail: string = err instanceof Error ? err.message : JSON.stringify(err);
+      console.error('rebuildIndex failed: ' + errorDetail);
     } finally {
       if (rs !== null) {
         rs.close();
