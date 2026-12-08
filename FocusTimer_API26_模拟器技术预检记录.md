@@ -71,7 +71,17 @@ hvigorw.bat test -p module=entry --no-daemon
 - `entry/src/main/ets/pages/KnowledgeBase.ets`：知识库失败的脱敏诊断日志。
 - `entry/src/main/ets/services/rag/EmbeddingClient.ets`：非 200 响应的截断诊断信息。
 
-`git diff --check` 通过。提交采用个人分支 + PR，合并前保留分支。
+`git diff --check` 通过。提交采用个人分支 + PR；合并前保留分支。
+
+### Git 与 PR 远程状态（2026-12-08 核验）
+
+- 个人分支：`feature/api26-preflight-fixes`，已跟踪远端同名分支。
+- 远端 PR 头部提交：`29ed30e32485c3c42b581a278d72df1ea15c7d65`。
+- 本地另有文档提交尚未推送；因本机网络先出现 TLS 异常、随后 DNS 无法解析 `github.com`，重试一次后仍未推送成功。远端 PR 当前头部仍为 `29ed30e`，不能把本地文档提交写成已进入 PR。
+- PR：[#4](https://github.com/725lizi/FocusTimer/pull/4)，标题 `fix: stabilize API26 preflight flows`，状态 open，基点为 `main`。
+- GitHub 校验状态：`clean`；当前尚未合并。
+- PR 统计：12 个文件，新增 701 行，删除 13 行（仅统计远端已推送的 `29ed30e`）。
+- HAP、旧压缩包和 `user_research_v1/` 未纳入提交。
 
 ## 6. 明确边界与遗留项
 
@@ -81,4 +91,4 @@ hvigorw.bat test -p module=entry --no-daemon
 - 研究事件已于 2026-12-08 独立备份到 `technical_preflight/`，包含原始 XML、JSON、CSV 和校验报告。
 - 当前 15 条事件混合了多轮技术预检，不能直接作为正式研究数据集。
 - 模拟器显示日期曾与电脑日期不一致，正式研究前需要校准设备时间并核对匿名事件时间戳。
-- 源码 PR 与飞书工作台的最终状态以本次交付记录为准。
+- 源码 PR 与飞书工作台的最终状态以 GitHub PR #4 和最新工作台回读为准；本记录只保存技术预检口径。
