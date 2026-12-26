@@ -19,6 +19,7 @@
 // 本层依赖数据库、网络、存储与组件库反序列化，无法离线单测，分支判断全部复用已单测的纯函数。
 
 import { ApiKeyStore } from './ApiKeyStore';
+import { NoteMindMapRun } from './NoteMindMapRun';
 import { DeepSeekClient } from './DeepSeekClient';
 import { NetState } from './NetState';
 import { NoteMindMapPromptBuilder } from './NoteMindMapPromptBuilder';
@@ -45,13 +46,25 @@ export class NoteMindMapOrchestrator {
   private client: DeepSeekClient | null = null;
   // 兜底用的规则版脑图 JSON（裸根节点字符串）
   private ruleJson: string = '';
-  // 终态守卫：onError 与 onComplete 可能先后触发，保证只结束一次
-  private settled: boolean = false;
+  private currentRun: NoteMindMapRun | null = null;
 
   /** 生成笔记脑图。noteId 为笔记主键，回调驱动界面更新 */
-  public async generate(noteId: string, callbacks: MindMapReviewCallbacks): Promise<void> {
-    this.settled = false;
-    this.client = null;
+  public async generate(noteId: string, target: MindMapReviewCallbacks): Promise<void> {
+    this.cancel();
+    const run = new NoteMindMapRun();
+    this.currentRun = run;
+    const callbacks: MindMapReviewCallbacks = {
+      onStatus: (status: ReportStatus, source: ReportSource, hint: string): void => {
+        if (run.isActive()) {
+          target.onStatus(status, source, hint);
+        }
+      },
+      onDone: (tree: MindTree, source: ReportSource, hint: string): void => {
+        if (run.isActive()) {
+          target.onDone(tree, source, hint);
+        }
+      }
+    };
 
     // 1) 按 id 查笔记
     let title: string = '';
@@ -59,6 +72,12 @@ export class NoteMindMapOrchestrator {
     try {
       const db: DatabaseHelper = DatabaseHelper.getInstance();
       const rs = await db.query(Constants.TABLE_NOTE, 'id = ?', [noteId], '');
+      if (!run.isActive()) {
+        if (rs !== null) {
+          rs.close();
+        }
+        return;
+      }
       if (rs === null || !rs.goToFirstRow()) {
         if (rs !== null) {
           rs.close();
@@ -75,6 +94,9 @@ export class NoteMindMapOrchestrator {
         return;
       }
     } catch (err) {
+      if (!run.isActive()) {
+        return;
+      }
       console.error('NoteMindMap load note failed: ' + JSON.stringify(err));
       callbacks.onStatus('failed', 'rule', NOTE_NOT_FOUND_HINT);
       return;
@@ -94,6 +116,9 @@ export class NoteMindMapOrchestrator {
     // 3) 收集三个环境条件，交纯逻辑决定走 AI 还是规则
     const store: ApiKeyStore = ApiKeyStore.getInstance();
     const online: boolean = await NetState.isOnline();
+    if (!run.isActive()) {
+      return;
+    }
     const input: ReportStrategyInput = {
       llmEnabled: store.isEnabledSync(),
       online: online,
@@ -118,17 +143,22 @@ export class NoteMindMapOrchestrator {
     callbacks.onStatus('requesting', 'llm', '');
     const request = NoteMindMapPromptBuilder.buildRequest(title, content, store.getModelSync());
 
+    if (!run.isActive()) {
+      return;
+    }
     this.client = new DeepSeekClient();
     this.client.startStream(store.getApiKeySync(), request, {
       onDelta: () => {
+        if (!run.canStream()) {
+          return;
+        }
         // 结构化 JSON 中途片段无法渲染，只把状态切到「接收中」
         callbacks.onStatus('streaming', 'llm', '');
       },
       onError: (kind: LlmErrorKind) => {
-        if (this.settled) {
+        if (!run.trySettle()) {
           return;
         }
-        this.settled = true;
         if (ReportStrategy.shouldFallback(kind)) {
           // 非用户取消的网络/服务错误：自动降级规则树，保证有产出
           this.finishWithFallback(callbacks, HttpErrorMapper.userMessage(kind));
@@ -137,10 +167,9 @@ export class NoteMindMapOrchestrator {
         }
       },
       onComplete: (fullText: string) => {
-        if (this.settled) {
+        if (!run.trySettle()) {
           return;
         }
-        this.settled = true;
 
         // 依次 extract → normalize → deserialize，任一步抛错都降级规则树
         let tree: MindTree | null = null;
@@ -186,6 +215,10 @@ export class NoteMindMapOrchestrator {
 
   /** 取消正在进行的生成（例如离开页面） */
   public cancel(): void {
+    if (this.currentRun !== null) {
+      this.currentRun.cancel();
+      this.currentRun = null;
+    }
     if (this.client !== null) {
       this.client.cancel();
       this.client = null;

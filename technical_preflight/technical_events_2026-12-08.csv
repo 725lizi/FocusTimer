@@ -1,0 +1,16 @@
+event_id,timestamp,event_type,elapsed_seconds,target_seconds,pause_count,source,result,experiment_condition
+1796180832660-1,1796180832660,focus_start,0,1500,0,timer,started,ai_normal
+1796180835226-2,1796180835226,focus_pause,2,1500,1,timer,paused,ai_normal
+1796180849396-3,1796180849396,focus_reset,2,1500,1,timer,reset,ai_normal
+1796189458755-4,1796189458755,ai_report_request,0,0,0,none,requested,fault_fallback
+1796189458755-5,1796189458755,ai_report_done,0,0,0,rule,succeeded,fault_fallback
+1796639177351-6,1796639177351,focus_start,0,300,0,timer,started,ai_normal
+1796639481537-7,1796639481537,focus_complete,300,300,0,timer,completed,ai_normal
+1796641822956-8,1796641822956,ai_report_request,0,0,0,none,requested,ai_normal
+1796641822957-9,1796641822957,ai_report_done,0,0,0,rule,succeeded,ai_normal
+1796641837156-10,1796641837156,ai_report_request,0,0,0,none,requested,ai_normal
+1796641837156-11,1796641837156,ai_report_done,0,0,0,rule,succeeded,ai_normal
+1796645652347-12,1796645652347,ai_report_request,0,0,0,none,requested,ai_normal
+1796645654054-13,1796645654054,ai_report_done,0,0,0,llm,succeeded,ai_normal
+1796650567155-14,1796650567155,ai_report_request,0,0,0,none,requested,fault_fallback
+1796650567155-15,1796650567155,ai_report_done,0,0,0,rule,succeeded,fault_fallback

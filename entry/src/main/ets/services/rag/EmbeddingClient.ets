@@ -76,7 +76,8 @@ export class EmbeddingClient {
       const code: number = response.responseCode;
       if (code !== 200) {
         const kind: LlmErrorKind = HttpErrorMapper.classifyStatus(code);
-        throw new EmbeddingError(kind, `embedding HTTP ${code}`);
+        const errorBody: string = this.resultToString(response.result);
+        throw new EmbeddingError(kind, `embedding HTTP ${code}: ${errorBody.substring(0, 300)}`);
       }
 
       const raw: string = this.resultToString(response.result);

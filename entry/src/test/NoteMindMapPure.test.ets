@@ -1,4 +1,5 @@
 import { describe, it, expect } from '@ohos/hypium';
+import { NoteMindMapRun } from '../main/ets/services/ai/NoteMindMapRun';
 import { MindMapJsonExtractor, MindMapNode } from '../main/ets/services/ai/MindMapJsonExtractor';
 import { NoteMindMapPromptBuilder } from '../main/ets/services/ai/NoteMindMapPromptBuilder';
 import { RuleNoteMindMapBuilder } from '../main/ets/services/ai/RuleNoteMindMapBuilder';
@@ -79,6 +80,37 @@ function assertTreeInvariants(root: MindMapNode, maxChars: number): number {
 
 export default function noteMindMapPureTest() {
   describe('NoteMindMapPure', () => {
+    it('cancel_blocksContinuationAndLateEvents', 0, () => {
+      const run = new NoteMindMapRun();
+      run.cancel();
+      run.cancel();
+      expect(run.isActive()).assertFalse();
+      expect(run.canStream()).assertFalse();
+      expect(run.trySettle()).assertFalse();
+    });
+
+    it('regenerate_isolatesOldRun', 0, () => {
+      const oldRun = new NoteMindMapRun();
+      oldRun.cancel();
+      const newRun = new NoteMindMapRun();
+      expect(oldRun.trySettle()).assertFalse();
+      expect(newRun.canStream()).assertTrue();
+      expect(newRun.trySettle()).assertTrue();
+      expect(oldRun.isActive()).assertFalse();
+    });
+
+    it('settle_onceStillAllowsFinalDelivery', 0, () => {
+      const run = new NoteMindMapRun();
+      expect(run.isActive()).assertTrue();
+      expect(run.canStream()).assertTrue();
+      expect(run.trySettle()).assertTrue();
+      expect(run.trySettle()).assertFalse();
+      expect(run.canStream()).assertFalse();
+      expect(run.isActive()).assertTrue();
+      run.cancel();
+      expect(run.isActive()).assertFalse();
+    });
+
 
     // ===================== NoteMindMapPromptBuilder =====================
 

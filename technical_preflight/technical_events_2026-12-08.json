@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "eventCount": 15,
+  "events": [
+    {
+      "eventId": "1796180832660-1",
+      "timestamp": 1796180832660,
+      "eventType": "focus_start",
+      "elapsedSeconds": 0,
+      "targetSeconds": 1500,
+      "pauseCount": 0,
+      "source": "timer",
+      "result": "started",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796180835226-2",
+      "timestamp": 1796180835226,
+      "eventType": "focus_pause",
+      "elapsedSeconds": 2,
+      "targetSeconds": 1500,
+      "pauseCount": 1,
+      "source": "timer",
+      "result": "paused",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796180849396-3",
+      "timestamp": 1796180849396,
+      "eventType": "focus_reset",
+      "elapsedSeconds": 2,
+      "targetSeconds": 1500,
+      "pauseCount": 1,
+      "source": "timer",
+      "result": "reset",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796189458755-4",
+      "timestamp": 1796189458755,
+      "eventType": "ai_report_request",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "none",
+      "result": "requested",
+      "experimentCondition": "fault_fallback"
+    },
+    {
+      "eventId": "1796189458755-5",
+      "timestamp": 1796189458755,
+      "eventType": "ai_report_done",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "rule",
+      "result": "succeeded",
+      "experimentCondition": "fault_fallback"
+    },
+    {
+      "eventId": "1796639177351-6",
+      "timestamp": 1796639177351,
+      "eventType": "focus_start",
+      "elapsedSeconds": 0,
+      "targetSeconds": 300,
+      "pauseCount": 0,
+      "source": "timer",
+      "result": "started",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796639481537-7",
+      "timestamp": 1796639481537,
+      "eventType": "focus_complete",
+      "elapsedSeconds": 300,
+      "targetSeconds": 300,
+      "pauseCount": 0,
+      "source": "timer",
+      "result": "completed",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796641822956-8",
+      "timestamp": 1796641822956,
+      "eventType": "ai_report_request",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "none",
+      "result": "requested",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796641822957-9",
+      "timestamp": 1796641822957,
+      "eventType": "ai_report_done",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "rule",
+      "result": "succeeded",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796641837156-10",
+      "timestamp": 1796641837156,
+      "eventType": "ai_report_request",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "none",
+      "result": "requested",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796641837156-11",
+      "timestamp": 1796641837156,
+      "eventType": "ai_report_done",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "rule",
+      "result": "succeeded",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796645652347-12",
+      "timestamp": 1796645652347,
+      "eventType": "ai_report_request",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "none",
+      "result": "requested",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796645654054-13",
+      "timestamp": 1796645654054,
+      "eventType": "ai_report_done",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "llm",
+      "result": "succeeded",
+      "experimentCondition": "ai_normal"
+    },
+    {
+      "eventId": "1796650567155-14",
+      "timestamp": 1796650567155,
+      "eventType": "ai_report_request",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "none",
+      "result": "requested",
+      "experimentCondition": "fault_fallback"
+    },
+    {
+      "eventId": "1796650567155-15",
+      "timestamp": 1796650567155,
+      "eventType": "ai_report_done",
+      "elapsedSeconds": 0,
+      "targetSeconds": 0,
+      "pauseCount": 0,
+      "source": "rule",
+      "result": "succeeded",
+      "experimentCondition": "fault_fallback"
+    }
+  ]
+}
